@@ -1,31 +1,51 @@
-# Ask the user for the season and the plant type 
-season = input("What season is it? (winter/summer): ").lower()
-plant_type = input("What type of plant do you have? (flower/vegetable): ").lower()
+# Garden Advice App
+# This app provides gardening advice based on the user's season and plant type
 
-# Variable to hold gardening advice
-advice = ""
+def get_season_advice(season):
+    """
+    Returns gardening advice based on the current season.
 
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
+    Parameter: season (str) - the current season entered by the user.
+    Returns: advice (str) - gardening advice for that season.
+    """
+    if season == "summer":
+        return "Water your plants regularly and provide some shade.\n"
+    elif season == "winter":
+        return "Protect your plants from frost with covers.\n"
+    else:
+        return "No advice for this season.\n"
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
+def get_plant_advice(plant_type):
+    """
+    Returns gardening advice based on the plant type.
 
-# Print the generated advice
-print(advice)
+    Parameter: plant_type (str) - The type of plant entered by the user
+    Returns: advice (str) - gardening advice based on the plant type
+    """
+    if plant_type == "flower":
+        return "Use fertilser to encourage blooms.\n"
+    elif plant_type == "vegetable":
+        return "Keep an eye out for pests.\n"
+    else:
+        return "No advice for this type of plant"
 
-# TODO: Examples of possible features to add:
-# - Add detailed comments explaining each block of code.
-# - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
-# - Recommend plants based on the entered season.
+def main():
+    """
+    Main function that runs the garden advice app.
+    asks the user for input and prints combined gardening advice
+    """
+    # Ask the user for the current season
+    season = input("What season is it? (summer/winter): ").lower()
+
+    # Ask the user for the plant type
+    plant_type = input("What type of plant do you have? (flower/vegetable): ").lower()
+
+    # Get advice for the season and plant type
+    season_advice = get_season_advice(season)
+    plant_advice = get_plant_advice(plant_type)
+
+    # Combine and display the advice
+    print("\nYour Gardening Advice:")
+    print(season_advice + plant_advice)
+
+main()
